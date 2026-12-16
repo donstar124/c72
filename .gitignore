@@ -5,3 +5,6 @@ docs
 cmake*
 src/*_conv.s
 /src/sptab_old.s
+c0
+c1
+cvopt

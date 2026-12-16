@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS =-Wno-implicit-int -Wno-int-conversion -m32
+CFLAGS = -std=gnu17 -Wno-implicit-int -Wno-int-conversion -Wno-incompatible-pointer-types -m32
 
 c0_src = $(wildcard src/c0*.c)
 c1_src = $(wildcard src/c1*.c)
@@ -19,5 +19,5 @@ cvopt: src/cvopt.c
 	$(CC) $(CFLAGS) -o cvopt src/cvopt.c
 
 %tab_conv.s: %tab.s cvopt
-	./cvtab.sh $< > $@
+	bash ./cvtab.sh $< > $@
 
